@@ -1,0 +1,301 @@
+{
+ "metadata": {
+  "description": "Held-out cases written before the v2 prompt changes and never used to tune it. Same menu as test_set.json.",
+  "restaurant_id": "b000000000000000000000001",
+  "restaurant_name": "Warung Bu Rini",
+  "table_number": "A1",
+  "catalog": [
+   {
+    "id": "d00000000000000000000001",
+    "name": "Nasi Goreng Spesial",
+    "category": "Makanan",
+    "price": 25000,
+    "description": "Nasi goreng dengan telur, ayam, dan sayuran",
+    "available": true
+   },
+   {
+    "id": "d00000000000000000000002",
+    "name": "Mie Ayam Bakso",
+    "category": "Makanan",
+    "price": 20000,
+    "description": "Mie ayam dengan bakso sapi pilihan",
+    "available": true
+   },
+   {
+    "id": "d00000000000000000000003",
+    "name": "Ayam Bakar",
+    "category": "Makanan",
+    "price": 30000,
+    "description": "Ayam bakar bumbu kecap manis",
+    "available": true
+   },
+   {
+    "id": "d00000000000000000000005",
+    "name": "Es Teh Manis",
+    "category": "Minuman",
+    "price": 5000,
+    "available": true
+   },
+   {
+    "id": "d00000000000000000000006",
+    "name": "Jus Alpukat",
+    "category": "Minuman",
+    "price": 15000,
+    "description": "Jus alpukat segar dengan susu",
+    "available": true
+   },
+   {
+    "id": "d00000000000000000000007",
+    "name": "Nasi Goreng Ikan Asin",
+    "category": "Makanan",
+    "price": 27000,
+    "description": "Nasi goreng dengan ikan asin dan telur ceplok",
+    "available": true
+   },
+   {
+    "id": "d00000000000000000000008",
+    "name": "Nasi Goreng Seafood",
+    "category": "Makanan",
+    "price": 32000,
+    "description": "Nasi goreng dengan udang, cumi, dan sayuran",
+    "available": true
+   },
+   {
+    "id": "d00000000000000000000009",
+    "name": "Mie Goreng Spesial",
+    "category": "Makanan",
+    "price": 22000,
+    "description": "Mie goreng dengan ayam, telur, dan sayuran",
+    "available": true
+   },
+   {
+    "id": "d0000000000000000000000a",
+    "name": "Ayam Goreng",
+    "category": "Makanan",
+    "price": 28000,
+    "description": "Ayam goreng renyah bumbu kuning",
+    "available": true
+   },
+   {
+    "id": "d0000000000000000000000b",
+    "name": "Es Jeruk",
+    "category": "Minuman",
+    "price": 6000,
+    "description": "Jeruk peras segar dengan es",
+    "available": true
+   },
+   {
+    "id": "d0000000000000000000000c",
+    "name": "Jus Mangga",
+    "category": "Minuman",
+    "price": 13000,
+    "description": "Jus mangga manis segar",
+    "available": true
+   }
+  ]
+ },
+ "test_cases": [
+  {
+   "id": "H01",
+   "category": "simple_order",
+   "input_transcript": "saya pesan jus mangga dua ya",
+   "expected_intent": "order",
+   "expected_actions": [
+    {
+     "type": "add",
+     "menu_id": "d0000000000000000000000c",
+     "quantity": 2
+    }
+   ],
+   "cart_before": [],
+   "history": []
+  },
+  {
+   "id": "H02",
+   "category": "multi_item_order",
+   "input_transcript": "mie goreng spesial satu, es jeruk satu, sama ayam goreng dua",
+   "expected_intent": "order",
+   "expected_actions": [
+    {
+     "type": "add",
+     "menu_id": "d00000000000000000000009",
+     "quantity": 1
+    },
+    {
+     "type": "add",
+     "menu_id": "d0000000000000000000000b",
+     "quantity": 1
+    },
+    {
+     "type": "add",
+     "menu_id": "d0000000000000000000000a",
+     "quantity": 2
+    }
+   ],
+   "cart_before": [],
+   "history": []
+  },
+  {
+   "id": "H03",
+   "category": "note_order",
+   "input_transcript": "es teh manis satu, esnya sedikit aja",
+   "expected_intent": "order",
+   "expected_actions": [
+    {
+     "type": "add",
+     "menu_id": "d00000000000000000000005",
+     "quantity": 1,
+     "note": "es sedikit"
+    }
+   ],
+   "cart_before": [],
+   "history": []
+  },
+  {
+   "id": "H04",
+   "category": "quantity_update",
+   "input_transcript": "es jeruknya jadi dua aja",
+   "expected_intent": "order",
+   "expected_actions": [
+    {
+     "type": "set_quantity",
+     "menu_id": "d0000000000000000000000b",
+     "quantity": 2
+    }
+   ],
+   "cart_before": [
+    {
+     "menu_id": "d0000000000000000000000b",
+     "name": "Es Jeruk",
+     "quantity": 4,
+     "price": 6000
+    }
+   ],
+   "history": []
+  },
+  {
+   "id": "H05",
+   "category": "remove_item",
+   "input_transcript": "jus alpukatnya batal deh",
+   "expected_intent": "order",
+   "expected_actions": [
+    {
+     "type": "remove",
+     "menu_id": "d00000000000000000000006"
+    }
+   ],
+   "cart_before": [
+    {
+     "menu_id": "d00000000000000000000006",
+     "name": "Jus Alpukat",
+     "quantity": 1,
+     "price": 15000
+    },
+    {
+     "menu_id": "d00000000000000000000003",
+     "name": "Ayam Bakar",
+     "quantity": 1,
+     "price": 30000
+    }
+   ],
+   "history": []
+  },
+  {
+   "id": "H06",
+   "category": "clear_cart",
+   "input_transcript": "batalin semuanya deh",
+   "expected_intent": "clear",
+   "expected_actions": [
+    {
+     "type": "clear_cart"
+    }
+   ],
+   "cart_before": [
+    {
+     "menu_id": "d00000000000000000000002",
+     "name": "Mie Ayam Bakso",
+     "quantity": 2,
+     "price": 20000
+    }
+   ],
+   "history": []
+  },
+  {
+   "id": "H07",
+   "category": "checkout",
+   "input_transcript": "oke udah, minta bill nya",
+   "expected_intent": "checkout",
+   "expected_actions": [
+    {
+     "type": "checkout"
+    }
+   ],
+   "cart_before": [
+    {
+     "menu_id": "d00000000000000000000007",
+     "name": "Nasi Goreng Ikan Asin",
+     "quantity": 1,
+     "price": 27000
+    }
+   ],
+   "history": []
+  },
+  {
+   "id": "H08",
+   "category": "not_in_menu",
+   "input_transcript": "ada soto ayam nggak",
+   "expected_intent": "question",
+   "expected_actions": [],
+   "cart_before": [],
+   "history": []
+  },
+  {
+   "id": "H09",
+   "category": "question",
+   "input_transcript": "jus alpukat harganya berapa",
+   "expected_intent": "question",
+   "expected_actions": [],
+   "cart_before": [],
+   "history": []
+  },
+  {
+   "id": "H10",
+   "category": "self_repair",
+   "input_transcript": "es teh manis tiga, eh dua aja",
+   "expected_intent": "order",
+   "expected_actions": [
+    {
+     "type": "add",
+     "menu_id": "d00000000000000000000005",
+     "quantity": 2
+    }
+   ],
+   "cart_before": [],
+   "history": []
+  },
+  {
+   "id": "H11",
+   "category": "ambiguous",
+   "input_transcript": "mau mie satu",
+   "expected_intent": "clarification",
+   "expected_actions": [],
+   "cart_before": [],
+   "history": []
+  },
+  {
+   "id": "H12",
+   "category": "informal_order",
+   "input_transcript": "bang ayam bakarnya satu ya",
+   "expected_intent": "order",
+   "expected_actions": [
+    {
+     "type": "add",
+     "menu_id": "d00000000000000000000003",
+     "quantity": 1
+    }
+   ],
+   "cart_before": [],
+   "history": []
+  }
+ ]
+}

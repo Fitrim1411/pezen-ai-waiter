@@ -1,0 +1,9 @@
+fastapi>=0.111
+uvicorn[standard]>=0.29
+mlx-whisper>=0.4          # Apple Silicon STT
+mlx-lm>=0.29              # Apple Silicon LLM
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+requests>=2.31            # benchmark/
+jiwer>=3.0                # benchmark/stt.py

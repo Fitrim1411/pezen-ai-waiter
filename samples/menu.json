@@ -1,0 +1,89 @@
+[
+ {
+  "id": "d00000000000000000000001",
+  "name": "Nasi Goreng Spesial",
+  "category": "Makanan",
+  "price": 25000,
+  "description": "Nasi goreng dengan telur, ayam, dan sayuran",
+  "available": true
+ },
+ {
+  "id": "d00000000000000000000002",
+  "name": "Mie Ayam Bakso",
+  "category": "Makanan",
+  "price": 20000,
+  "description": "Mie ayam dengan bakso sapi pilihan",
+  "available": true
+ },
+ {
+  "id": "d00000000000000000000003",
+  "name": "Ayam Bakar",
+  "category": "Makanan",
+  "price": 30000,
+  "description": "Ayam bakar bumbu kecap manis",
+  "available": true
+ },
+ {
+  "id": "d00000000000000000000005",
+  "name": "Es Teh Manis",
+  "category": "Minuman",
+  "price": 5000,
+  "available": true
+ },
+ {
+  "id": "d00000000000000000000006",
+  "name": "Jus Alpukat",
+  "category": "Minuman",
+  "price": 15000,
+  "description": "Jus alpukat segar dengan susu",
+  "available": true
+ },
+ {
+  "id": "d00000000000000000000007",
+  "name": "Nasi Goreng Ikan Asin",
+  "category": "Makanan",
+  "price": 27000,
+  "description": "Nasi goreng dengan ikan asin dan telur ceplok",
+  "available": true
+ },
+ {
+  "id": "d00000000000000000000008",
+  "name": "Nasi Goreng Seafood",
+  "category": "Makanan",
+  "price": 32000,
+  "description": "Nasi goreng dengan udang, cumi, dan sayuran",
+  "available": true
+ },
+ {
+  "id": "d00000000000000000000009",
+  "name": "Mie Goreng Spesial",
+  "category": "Makanan",
+  "price": 22000,
+  "description": "Mie goreng dengan ayam, telur, dan sayuran",
+  "available": true
+ },
+ {
+  "id": "d0000000000000000000000a",
+  "name": "Ayam Goreng",
+  "category": "Makanan",
+  "price": 28000,
+  "description": "Ayam goreng renyah bumbu kuning",
+  "available": true
+ },
+ {
+  "id": "d0000000000000000000000b",
+  "name": "Es Jeruk",
+  "category": "Minuman",
+  "price": 6000,
+  "description": "Jeruk peras segar dengan es",
+  "available": true
+ },
+ {
+  "id": "d0000000000000000000000c",
+  "name": "Jus Mangga",
+  "category": "Minuman",
+  "price": 13000,
+  "description": "Jus mangga manis segar",
+  "available": true
+ }
+]
