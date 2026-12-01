@@ -60,14 +60,16 @@ log = logging.getLogger("ai-waiter")
 
 class AudioInput(BaseModel):
     transcript:            Optional[str]       = None
+    audio_segments:        Optional[List[str]] = None   # what the iPad app sends (AI_PIPELINE_CONTRACT)
     audio_base64_segments: Optional[List[str]] = None
     audio_base64:          Optional[str]       = None
     has_transcript_chip:   bool                = False
     pipeline_version:      Optional[str]       = None
 
     def segments(self) -> List[str]:
-        if self.audio_base64_segments:
-            return [s for s in self.audio_base64_segments if s and len(s) > 10]
+        segs = self.audio_segments or self.audio_base64_segments
+        if segs:
+            return [s for s in segs if s and len(s) > 10]
         if self.audio_base64:
             return [self.audio_base64]
         return []
